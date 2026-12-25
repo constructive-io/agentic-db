@@ -9,8 +9,6 @@ dotenv.config({ path: resolve(__dirname, '../../../.env') });
 
 export const config = {
   databaseName: process.env.DATABASE_NAME || 'agentic-db-1772448876647',
-  accessToken: process.env.ACCESS_TOKEN || '',
-  
   // Ollama config
   ollamaUrl: process.env.OLLAMA_URL || 'http://localhost:11434',
   embeddingModel: process.env.EMBEDDING_MODEL || 'nomic-embed-text',

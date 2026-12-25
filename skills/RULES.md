@@ -41,7 +41,7 @@ Reuse configs across scripts. Create shared modules for:
 - Environment loading
 
 ```typescript
-// packages/scripts/src/config.ts
+// src/config.ts
 import 'dotenv/config';
 
 export const config = {
@@ -98,7 +98,7 @@ await client.contact
 import { createClient } from '@constructive-io/node';
 
 // Per-database CRUD (after codegen)
-import { createClient } from '@agentic-sdk/sdk';
+import { createClient } from '@agentic-db/sdk';
 ```
 
 ---
@@ -182,7 +182,7 @@ Every package must use `makage` for builds with `dist/` folder publishing:
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "makage": "0.1.10"
+    "makage": "0.3.0"
   }
 }
 ```

@@ -92,7 +92,7 @@ const hits = await db.memory
             distance: 2.0,
           },
         },
-        { fullTextSearch: query },
+        { unifiedSearch: query },
       ],
     },
     first: 10,
@@ -106,7 +106,7 @@ const hits = await db.memory
 ```typescript
 await db.memory
   .update({
-    id: memoryId,
+    where: { id: memoryId },
     data: { mood: 'confident', tags: ['launch', 'q2', 'acme', 'wins'] },
     select: { id: true, mood: true, tags: true },
   })

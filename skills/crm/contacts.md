@@ -97,7 +97,7 @@ async function searchContacts(query: string, limit = 10) {
               distance: 2.0,
             },
           },
-          { fullTextSearch: query },
+          { unifiedSearch: query },
         ],
       },
       first: limit,
@@ -118,7 +118,7 @@ async function searchContacts(query: string, limit = 10) {
 ```typescript
 await db.contact
   .update({
-    id: contactId,
+    where: { id: contactId },
     data: {
       headline: 'Principal Engineer',
       embeddingText:

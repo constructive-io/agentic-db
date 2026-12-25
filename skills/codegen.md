@@ -93,8 +93,8 @@ generated/agentic-db-sdk/
 ## Using Generated SDK
 
 ```typescript
-import { createClient } from '@agentic-db/codegen/generated/agentic-db-sdk/orm';
-import { NodeHttpAdapter } from '@agentic-db/codegen/generated/agentic-db-sdk/orm/node-fetch';
+import { createClient } from './generated/agentic-db-sdk/orm';
+import { NodeHttpAdapter } from './generated/agentic-db-sdk/orm/node-fetch';
 import 'dotenv/config';
 
 const dbName = process.env.DATABASE_NAME || 'agentic-db';
@@ -131,16 +131,6 @@ await db.contact.update({
 }).execute();
 ```
 
-## Vector Search (if pgvector enabled)
-
-```typescript
-const results = await db.vectorSearchContact({
-  query: embedding,  // number[] (768-dim)
-  limit: 10,
-  metric: 'COSINE',
-}).execute();
-```
-
 ## Scalars
 
 The codegen auto-maps `Vector` to `number[]`. If not, add to config:
@@ -157,5 +147,6 @@ export default defineConfig({
 ## See Also
 
 - `skills/RULES.md` — Development rules
-- `skills/provision.md` — Database provisioning
+- `skills/blueprint-provision.md` — Schema provisioning
+- `skills/rag-query.md` — Vector and hybrid search
 - Full codegen docs: `constructive-graphql-codegen` skill

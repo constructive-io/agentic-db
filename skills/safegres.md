@@ -144,5 +144,5 @@ policyData: {},
 
 ## See Also
 
-- `skills/provision.md` — How to provision tables with security
+- `skills/blueprint-provision.md` — How to provision tables with security
 - Full Safegres docs: `constructive-safegres` skill

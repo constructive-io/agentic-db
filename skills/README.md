@@ -25,7 +25,6 @@ skills/
 ├── database-lifecycle.md    # 🗄️ Database creation & provisioning
 ├── blueprint-provision.md   # 📋 Blueprint schema authoring guide
 ├── export-pipeline.md       # 📦 Export flow (pgpm, schema, SDK, CLI)
-├── provision.md             # Database provisioning via SDK (legacy reference)
 ├── codegen.md               # SDK generation with @constructive-io/graphql-codegen
 ├── safegres.md              # Security patterns (Authz* policies)
 ├── embeddings.md            # Embedding generation via Ollama
