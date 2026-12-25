@@ -59,7 +59,7 @@ const open = await db.task
 ```typescript
 await db.task
   .update({
-    id: taskId,
+    where: { id: taskId },
     data: { status: 'completed', result: 'Filed 12 summaries under /q1' },
     select: { id: true, status: true, result: true },
   })
@@ -69,7 +69,7 @@ await db.task
 ## Semantic search over tasks
 
 Tasks expose the same unified search filters as other embedding-backed tables.
-Use `where.vectorEmbedding` plus `where.fullTextSearch` to build a hybrid query.
+Use `where.vectorEmbedding` plus `where.unifiedSearch` to build a hybrid query.
 
 ```typescript
 const hits = await db.task
@@ -83,7 +83,7 @@ const hits = await db.task
             distance: 2.0,
           },
         },
-        { fullTextSearch: 'customer onboarding' },
+        { unifiedSearch: 'customer onboarding' },
       ],
     },
     first: 10,

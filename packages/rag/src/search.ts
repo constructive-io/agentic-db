@@ -19,7 +19,7 @@ type SDKClient = ReturnType<typeof createAuthenticatedClient>;
  * Build a hybrid search condition for ORM findMany queries.
  *
  * Combines vector similarity (cosine distance on embeddings) with
- * fullTextSearch — a composite filter that dispatches the raw query
+ * unifiedSearch — a composite filter that dispatches the raw query
  * string to tsvector, BM25, and pg_trgm simultaneously.  Rows matching
  * ANY algorithm are returned and searchScore reflects a true blended
  * rank across all active signals.
@@ -27,7 +27,7 @@ type SDKClient = ReturnType<typeof createAuthenticatedClient>;
 const HYBRID_CONDITION = (query: string, queryEmbedding: number[]) => ({
   or: [
     { vectorEmbedding: { vector: queryEmbedding, metric: 'COSINE' as const, distance: 2.0 } },
-    { fullTextSearch: query },
+    { unifiedSearch: query },
   ],
 });
 
@@ -45,7 +45,7 @@ function toResult(table: TableName, node: Record<string, unknown>, nameFn: (n: R
 // Per-table search functions
 //
 // Each uses HYBRID_CONDITION which combines vector similarity with
-// fullTextSearch (tsvector + BM25 + pg_trgm).  searchScore is a true
+// unifiedSearch (tsvector + BM25 + pg_trgm).  searchScore is a true
 // composite relevance score (0..1) that blends all active signals.
 // ---------------------------------------------------------------------------
 

@@ -293,18 +293,12 @@ importers:
       '@agentic-db/sdk':
         specifier: workspace:*
         version: link:../../sdk/sdk/dist
-      '@agentic-kit/anthropic':
-        specifier: ^1.0.3
-        version: 1.0.3(encoding@0.1.13)
-      '@agentic-kit/ollama':
-        specifier: ^1.0.3
-        version: 1.0.3(encoding@0.1.13)
+      '@agentic-kit/chat':
+        specifier: ^1.20.3
+        version: 1.20.3
       '@constructive-io/node':
         specifier: ^0.10.12
         version: 0.10.12(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.13.0)))(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(graphql@16.13.0)))(grafast@1.0.2(graphql@16.13.0))(graphile-config@1.0.1)(graphql@16.13.0)(pg-sql2@5.0.1)(pg@8.22.0))(@types/node@22.19.17)(grafserv@1.0.0(@types/node@22.19.17)(grafast@1.0.2(graphql@16.13.0))(graphile-config@1.0.1)(graphql@16.13.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(use-sync-external-store@1.6.0(react@19.2.5))(ws@8.20.0))(graphile-build@5.0.2(grafast@1.0.2(graphql@16.13.0))(graphile-config@1.0.1)(graphql@16.13.0))(pg-sql2@5.0.1)(pg@8.22.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tamedevil@0.1.1)(use-sync-external-store@1.6.0(react@19.2.5))(ws@8.20.0)
-      agentic-kit:
-        specifier: ^1.0.3
-        version: 1.0.3(encoding@0.1.13)
       dotenv:
         specifier: ^16.0.0
         version: 16.6.1
@@ -471,11 +465,17 @@ packages:
       graphql:
         optional: true
 
-  '@agentic-kit/anthropic@1.0.3':
-    resolution: {integrity: sha512-P5iFJI/3QK3bk2r5hbl4qpDZzopP1uPI27nlZwoLA8fGIurWT7kyLJMDXcHnHyZ9ap3hZwodKu2LCnlGok5COQ==}
+  '@agentic-kit/anthropic@1.18.3':
+    resolution: {integrity: sha512-LHvEMlM7ePLaawBkO9jQFqHh7uoAvnMZDqMkbMhO3nmvt4Uv+DJgVdGZGTtCybtVeoHKiSXD1suVi4dZ908Q5g==}
+
+  '@agentic-kit/chat@1.20.3':
+    resolution: {integrity: sha512-iG4ZlX+W9Bt8CK7rJfaf5pv6OjGNktG9VgXF6wFe076vywmYehM5s74LrT8eDz4wlxdHTVGKzIhNMRLtP3UdAw==}
 
   '@agentic-kit/ollama@1.0.3':
     resolution: {integrity: sha512-bvDMjofjgSTI8oLvFI/8ORQvO+wrwmdYETYCB1yAOSy622zB6DWYqk+ldK7mKjZ22iWrjkoWFEdSY7T9rYE1FA==}
+
+  '@agentic-kit/ollama@2.16.3':
+    resolution: {integrity: sha512-X3hTO2ujnyUu3gmRL9yyrABbZ/rtH+DydwjLVBF/dzXkrYntzAIn/Za/9FBSMyZtfJXDdfQXQDGyoaccB/9buQ==}
 
   '@agentic-kit/ollama@2.3.0':
     resolution: {integrity: sha512-sh44VlS1fT0aE059HFcXtPUD1Jf33ctgXHgZtmYZWdD1y9JlsO0bbz1NZ6swgjR36hVFfuDRNrlHU/QgMYBFxg==}
@@ -486,8 +486,11 @@ packages:
   '@agentic-kit/ollama@2.7.0':
     resolution: {integrity: sha512-y03wXes0SjZh2KbEyNUJxxAqZrcOz+3suUkRYeJNca1/g6icEhZLnNBdgVRoK8q1tStoCvIfGpLJGr/4eWF5Ag==}
 
-  '@agentic-kit/openai@1.0.3':
-    resolution: {integrity: sha512-AkmtXkuTeRTfO9DjRE0yZiCOoHcjsyGov4JimS/Ju72y+d/XirTKRtF9ymqf1hay1d6g6ICOVj0IL41gaGFpOg==}
+  '@agentic-kit/openai@1.18.3':
+    resolution: {integrity: sha512-pTihRJ/JoWRn+2NaWs5ZaRlX7UOb1+zFwByYvuLE5t/Kguyhr85/I2nrjVSJTP4exQ43IFc/xBEIdDyy52j8Qg==}
+
+  '@agentic-kit/protocol@1.18.3':
+    resolution: {integrity: sha512-v/oLuxtxhNwsbcwqcKfJ8ES8Ooacz1cYhWhu8kIqsLc5bpE/0UfW3BPXbQ3eZda9T4z/dZagXJjk5stxC3rDAQ==}
 
   '@agentic-kit/protocol@1.4.0':
     resolution: {integrity: sha512-zA43r8ycUD19+Re5mZIpF6nZxDVUzLScm/+M0p/VWJS8nrLPAGs20sheS28kztv9+MX1DcC/aFz9E/nhWGsIsg==}
@@ -509,6 +512,9 @@ packages:
   '@aws-sdk/core@3.977.1':
     resolution: {integrity: sha512-KVtQRtc00ES/y+Sc3vYXeP6pCIcNlBJCZOwvqSy8ZpVGmbM5+IG+AfhuTKQ2oXmIVqZJewaGMMpzPkywC6xg0w==}
     engines: {node: '>=20.0.0'}
+    deprecated: |-
+      Deprecated due to Document number parsing bug in JSON, see
+        https://github.com/aws/aws-sdk-js-v3/issues/8246. Newer version available.
 
   '@aws-sdk/credential-provider-env@3.972.61':
     resolution: {integrity: sha512-qihs2ekMb89Nxd2JenCgVFhjbkb3EIo7HEBCBzyZACKVJdrLUZBLOmAE3xr0Sayml8n/jZSzwO/IufIiIzO7PQ==}
@@ -1334,14 +1340,6 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirerer/test@1.4.0':
-    resolution: {integrity: sha512-SzhaadG4WbYMmwoqccGpLqKTvF4m/4FFXLV2tIpFFXpO+wdPkuyuYf05biby0/HOAoL4bN3i+d9A7GyxYNHp3A==}
-    peerDependencies:
-      jest: '>=29.0.0'
-    peerDependenciesMeta:
-      jest:
-        optional: true
-
   '@inquirerer/test@1.4.9':
     resolution: {integrity: sha512-wzLMT7oFgnze/SFoHZdNZ8ZcYmyiHtheh5RBMlbMAQz4eU+PIPN0lQNGvc1xl2ztE+9XaVY6r5NOma5qDRyY3Q==}
     peerDependencies:
@@ -1616,25 +1614,21 @@ packages:
     resolution: {integrity: sha512-2JkWuMGj+HpW6oPAvU5VdAx1afTnEbiM10Y3YOrl3fipWV4BiP5VDx762QTrfCraP4hl6yqTgvTe7F9xaby+jQ==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@nx/nx-linux-arm64-musl@22.6.5':
     resolution: {integrity: sha512-Z/zMqFClnEyqDXouJKEPoWVhMQIif5F0YuECWBYjd3ZLwQsXGTItoh+6Wm3XF/nGMA2uLOHyTq/X7iFXQY3RzA==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@nx/nx-linux-x64-gnu@22.6.5':
     resolution: {integrity: sha512-FlotSyqNnaXSn0K+yWw+hRdYBwusABrPgKLyixfJIYRzsy+xPKN6pON6vZfqGwzuWF/9mEGReRz+iM8PiW0XSg==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@nx/nx-linux-x64-musl@22.6.5':
     resolution: {integrity: sha512-RVOe2qcwhoIx6mxQURPjUfAW5SEOmT2gdhewvdcvX9ICq1hj5B2VarmkhTg0qroO7xiyqOqwq26mCzoV2I3NgQ==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@nx/nx-win32-arm64-msvc@22.6.5':
     resolution: {integrity: sha512-ZqurqI8VuYnsr2Kn4K4t+Gx6j/BZdf6qz/6Tv4A7XQQ6oNYVQgTqoNEFj+CCkVaIe6aIdCWpousFLqs+ZgBqYQ==}
@@ -1748,56 +1742,48 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@oxfmt/binding-linux-arm64-musl@0.51.0':
     resolution: {integrity: sha512-KBUCdrH5bwVrAvI9gU/1S55oH6fzXjr++J/oVocdu7bYTks1l7DNNT+rLd/1TDdAEjObGwmfWamn7LC1m8A0DQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@oxfmt/binding-linux-ppc64-gnu@0.51.0':
     resolution: {integrity: sha512-NapfjYsABFqTJ1Dn9Efq6sN5esaHconVKwVLbDGNQLrwpOx/g17mkwErHzU72PutL67nf3wNAkbq122H+zLxag==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@oxfmt/binding-linux-riscv64-gnu@0.51.0':
     resolution: {integrity: sha512-5dlDt1dUZCVi6elIhiK1PWg9wpTzTcIuj0IZnSurvIoMrhOWqqTcc1dSTxcSkNaBZhfsNqRZdINI1zAgbKkJNQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@oxfmt/binding-linux-riscv64-musl@0.51.0':
     resolution: {integrity: sha512-pgdWUJn0S5nulyiVdlFV8DzCUnGXkU99W5PSkkmbaZW+LrZBPxpezun4G0DDHbQaVYuJeCuKsXsGKGo77CkUTQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@oxfmt/binding-linux-s390x-gnu@0.51.0':
     resolution: {integrity: sha512-2XTFUe97CbDGAI8vjwDfZ1HdakO0XIADyJ24idEg64SC4/K4in/OisXVnrW4NMK7I6TgC7EqRhC0Ln/nKhAemA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@oxfmt/binding-linux-x64-gnu@0.51.0':
     resolution: {integrity: sha512-kQ1OuCqqt/yyf0ZN9VFxW1/JnlgJgii3Dr7pWf9vNBvrX1hv6g39/+mc5oGRHRGJFZtl3zsGDWR9c5N2B/gwBw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@oxfmt/binding-linux-x64-musl@0.51.0':
     resolution: {integrity: sha512-ARTYqxHF475o96Gbn41hvSWSSRygPlRDXZZgZ9I2scU1y0qiWpCQyZCoefaQa0mwv+wwtZ+luS4YOzsRzM/izg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@oxfmt/binding-openharmony-arm64@0.51.0':
     resolution: {integrity: sha512-QiC1XrCl6a6BmqMzduO8hdIRMf1m44hCkt2Q68KWkTvUB/E7fd2iomyNh6KnnRca5w6eBrRAAtLFqTh+xjsjJA==}
@@ -2389,6 +2375,9 @@ packages:
   '@smithy/core@3.30.0':
     resolution: {integrity: sha512-dl2yRglDxfzH9uJ4fSo4zTaAHa0zH7+V7BZMRWy8hEYIKT1BiqMUK/CN6T3ADQ3kbA5N1tmUulroJ2UtONS7Kw==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.4.14':
     resolution: {integrity: sha512-QgbuahIb2qxQeZQvNK0sw3aF3JH5zwH8j2lLp5DUasVXexGGMWULAR+7z0omPXFolCP/m5wN9M5lm9EGdSviTQ==}
@@ -2569,6 +2558,7 @@ packages:
 
   '@ungap/structured-clone@1.3.0':
     resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
+    deprecated: Potential CWE-502 - Update to 1.3.1 or higher
 
   '@unrs/resolver-binding-android-arm-eabi@1.11.1':
     resolution: {integrity: sha512-ppLRUgHVaGRWUx0R0Ut06Mjo9gBaBkg3v/8AxusGLhsIotbBLuRk51rAzqLC8gq6NyyAojEXglNjzf6R948DNw==}
@@ -2609,49 +2599,41 @@ packages:
     resolution: {integrity: sha512-34gw7PjDGB9JgePJEmhEqBhWvCiiWCuXsL9hYphDF7crW7UgI05gyBAi6MF58uGcMOiOqSJ2ybEeCvHcq0BCmQ==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-arm64-musl@1.11.1':
     resolution: {integrity: sha512-RyMIx6Uf53hhOtJDIamSbTskA99sPHS96wxVE/bJtePJJtpdKGXO1wY90oRdXuYOGOTuqjT8ACccMc4K6QmT3w==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@unrs/resolver-binding-linux-ppc64-gnu@1.11.1':
     resolution: {integrity: sha512-D8Vae74A4/a+mZH0FbOkFJL9DSK2R6TFPC9M+jCWYia/q2einCubX10pecpDiTmkJVUH+y8K3BZClycD8nCShA==}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-riscv64-gnu@1.11.1':
     resolution: {integrity: sha512-frxL4OrzOWVVsOc96+V3aqTIQl1O2TjgExV4EKgRY09AJ9leZpEg8Ak9phadbuX0BA4k8U5qtvMSQQGGmaJqcQ==}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-riscv64-musl@1.11.1':
     resolution: {integrity: sha512-mJ5vuDaIZ+l/acv01sHoXfpnyrNKOk/3aDoEdLO/Xtn9HuZlDD6jKxHlkN8ZhWyLJsRBxfv9GYM2utQ1SChKew==}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@unrs/resolver-binding-linux-s390x-gnu@1.11.1':
     resolution: {integrity: sha512-kELo8ebBVtb9sA7rMe1Cph4QHreByhaZ2QEADd9NzIQsYNQpt9UkM9iqr2lhGr5afh885d/cB5QeTXSbZHTYPg==}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-x64-gnu@1.11.1':
     resolution: {integrity: sha512-C3ZAHugKgovV5YvAMsxhq0gtXuwESUKc5MhEtjBpLoHPLYM+iuwSj3lflFwK3DPm68660rZ7G8BMcwSro7hD5w==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-x64-musl@1.11.1':
     resolution: {integrity: sha512-rV0YSoyhK2nZ4vEswT/QwqzqQXw5I6CjoaYMOX0TqBlWhojUf8P94mvI7nuJTeaCkkds3QE4+zS8Ko+GdXuZtA==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@unrs/resolver-binding-wasm32-wasi@1.11.1':
     resolution: {integrity: sha512-5u4RkfxJm+Ng7IWgkzi3qrFOvLvQYnPBmjmZQ8+szTK/b31fQCnleNl1GgEt7nIsZRIf5PLhPwT0WM+q45x/UQ==}
@@ -2723,9 +2705,6 @@ packages:
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
-
-  agentic-kit@1.0.3:
-    resolution: {integrity: sha512-T1wLS0scKy3GnRjmIRzwzI8Mb187KmESrWxJtn2fEDAJo7nMVl//3cIy4tMwnMQJVAoAP6yjv9CIN0idEKQJzg==}
 
   aggregate-error@3.1.0:
     resolution: {integrity: sha512-4I7Td01quW/RpocfNayFdFVk1qSuoh0E7JrbRJ16nH01HhKFQ88INq9Sd+nd72zqRySlr9BmDA8xlEJ6vJMrYA==}
@@ -2983,9 +2962,6 @@ packages:
   cjs-module-lexer@2.2.0:
     resolution: {integrity: sha512-4bHTS2YuzUvtoLjdy+98ykbNB5jS0+07EvFNXerqZQJ89F7DI6ET7OQo/HJuW6K0aVsKA9hj9/RVb2kQVOrPDQ==}
 
-  clean-ansi@0.2.1:
-    resolution: {integrity: sha512-V9IOKBKHv0Sqay4efImuCVWwO8kVmaKU66cvbDBa99F21j2G3ye3mrKkPSfZ7RTR7yP4CNDjtESkNY5dFq+8Sg==}
-
   clean-ansi@0.2.4:
     resolution: {integrity: sha512-d2W7f82QDbpePJvUyM5aGeV5NRNQnkbSk2looSzw2woDDj/PGtYHylqpdX9RLDct5x3dyQRn12t+NYJnNQarhA==}
 
@@ -3092,6 +3068,7 @@ packages:
   conventional-changelog-core@5.0.1:
     resolution: {integrity: sha512-Rvi5pH+LvgsqGwZPZ3Cq/tz4ty7mjijhr3qR4m9IBXNbxGGYgTVVO+duXzz9aArmHxFtwZ+LRkrNIMDQzgoY4A==}
     engines: {node: '>=14'}
+    deprecated: Deprecated and no longer maintained. Please use conventional-changelog instead.
 
   conventional-changelog-preset-loader@3.0.0:
     resolution: {integrity: sha512-qy9XbdSLmVnwnvzEisjxdDiLA4OmV3o8db+Zdg4WiFw14fP3B6XNz98X0swPPpkTd/pc1K7+adKgEDM1JCUMiA==}
@@ -3434,6 +3411,7 @@ packages:
   eslint@9.39.4:
     resolution: {integrity: sha512-XoMjdBOwe/esVgEvLmNsD3IRHkm7fbKIUGvrleloJXUZgDHig2IPWNniv+GwjyJXzuNqVjlr5+4yVUZjycJwfQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+    deprecated: This version is no longer supported. Please see https://eslint.org/version-support for other options.
     hasBin: true
     peerDependencies:
       jiti: '*'
@@ -3699,7 +3677,7 @@ packages:
   git-raw-commits@3.0.0:
     resolution: {integrity: sha512-b5OHmZ3vAgGrDn/X0kS+9qCfNKWe4K/jFnhwzVWWg0/k5eLa3060tZShrRg8Dja5kPc+YjS0Gc6y7cRr44Lpjw==}
     engines: {node: '>=14'}
-    deprecated: This package is no longer maintained. For the JavaScript API, please use @conventional-changelog/git-client instead.
+    deprecated: Deprecated and no longer maintained. Use @conventional-changelog/git-client instead.
     hasBin: true
 
   git-remote-origin-url@2.0.0:
@@ -3709,7 +3687,7 @@ packages:
   git-semver-tags@5.0.1:
     resolution: {integrity: sha512-hIvOeZwRbQ+7YEUmCkHqo8FOLQZCEn18yevLHADlFPZY02KJGsu5FZt9YW/lybfK2uhWFI7Qg/07LekJiTv7iA==}
     engines: {node: '>=14'}
-    deprecated: This package is no longer maintained. For the JavaScript API, please use @conventional-changelog/git-client instead.
+    deprecated: Deprecated and no longer maintained. Use @conventional-changelog/git-client instead.
     hasBin: true
 
   git-up@7.0.0:
@@ -3739,6 +3717,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -4431,12 +4410,6 @@ packages:
     peerDependenciesMeta:
       '@types/node':
         optional: true
-
-  inquirerer@4.8.0:
-    resolution: {integrity: sha512-3+zBS0vbTAyfmBhzBjkVWpyyu62HWNji87yeoW2a4e7G6TzKbsFokUdb5ai7KMljDdhjSPVBp8UTfNaGNxBHZA==}
-
-  inquirerer@4.8.1:
-    resolution: {integrity: sha512-X8cPy91JMH6EmUPUqgnxc+oYssHdQlitWR23youH2208F2enxElCKc6Mt/5H8KAupYDgOuRuyBO+SRaRXStj8A==}
 
   inquirerer@4.9.1:
     resolution: {integrity: sha512-RXgbivwNs9luseSHnjIcJ05A8VRGcdCQuLjyWWBmI1zwyorkSzCw4KyK8634a5KrbbXehSJHBE3rIrtgJJiBEQ==}
@@ -6614,17 +6587,26 @@ snapshots:
     optionalDependencies:
       graphql: 16.13.0
 
-  '@agentic-kit/anthropic@1.0.3(encoding@0.1.13)':
+  '@agentic-kit/anthropic@1.18.3':
     dependencies:
-      cross-fetch: 4.1.0(encoding@0.1.13)
-    transitivePeerDependencies:
-      - encoding
+      '@agentic-kit/protocol': 1.18.3
+
+  '@agentic-kit/chat@1.20.3':
+    dependencies:
+      '@agentic-kit/anthropic': 1.18.3
+      '@agentic-kit/ollama': 2.16.3
+      '@agentic-kit/openai': 1.18.3
+      '@agentic-kit/protocol': 1.18.3
 
   '@agentic-kit/ollama@1.0.3(encoding@0.1.13)':
     dependencies:
       cross-fetch: 4.1.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
+
+  '@agentic-kit/ollama@2.16.3':
+    dependencies:
+      '@agentic-kit/protocol': 1.18.3
 
   '@agentic-kit/ollama@2.3.0':
     dependencies:
@@ -6638,11 +6620,11 @@ snapshots:
     dependencies:
       '@agentic-kit/protocol': 1.8.0
 
-  '@agentic-kit/openai@1.0.3(encoding@0.1.13)':
+  '@agentic-kit/openai@1.18.3':
     dependencies:
-      cross-fetch: 4.1.0(encoding@0.1.13)
-    transitivePeerDependencies:
-      - encoding
+      '@agentic-kit/protocol': 1.18.3
+
+  '@agentic-kit/protocol@1.18.3': {}
 
   '@agentic-kit/protocol@1.4.0': {}
 
@@ -8350,13 +8332,6 @@ snapshots:
     optionalDependencies:
       '@types/node': 25.6.0
 
-  '@inquirerer/test@1.4.0(jest@30.3.0(@types/node@25.6.0)(ts-node@10.9.2(@types/node@25.6.0)(typescript@5.9.3)))':
-    dependencies:
-      clean-ansi: 0.2.1
-      inquirerer: 4.8.0
-    optionalDependencies:
-      jest: 30.3.0(@types/node@25.6.0)(ts-node@10.9.2(@types/node@25.6.0)(typescript@5.9.3))
-
   '@inquirerer/test@1.4.9(jest@30.3.0(@types/node@25.6.0)(ts-node@10.9.2(@types/node@25.6.0)(typescript@5.9.3)))':
     dependencies:
       clean-ansi: 0.2.4
@@ -9934,14 +9909,6 @@ snapshots:
 
   agent-base@7.1.4: {}
 
-  agentic-kit@1.0.3(encoding@0.1.13):
-    dependencies:
-      '@agentic-kit/anthropic': 1.0.3(encoding@0.1.13)
-      '@agentic-kit/ollama': 1.0.3(encoding@0.1.13)
-      '@agentic-kit/openai': 1.0.3(encoding@0.1.13)
-    transitivePeerDependencies:
-      - encoding
-
   aggregate-error@3.1.0:
     dependencies:
       clean-stack: 2.2.0
@@ -10227,8 +10194,6 @@ snapshots:
   ci-info@4.4.0: {}
 
   cjs-module-lexer@2.2.0: {}
-
-  clean-ansi@0.2.1: {}
 
   clean-ansi@0.2.4: {}
 
@@ -12746,20 +12711,6 @@ snapshots:
       rxjs: 7.8.2
     optionalDependencies:
       '@types/node': 25.6.0
-
-  inquirerer@4.8.0:
-    dependencies:
-      deepmerge: 4.3.1
-      find-and-require-package-json: 0.9.1
-      minimist: 1.2.8
-      yanse: 0.2.1
-
-  inquirerer@4.8.1:
-    dependencies:
-      deepmerge: 4.3.1
-      find-and-require-package-json: 0.9.1
-      minimist: 1.2.8
-      yanse: 0.2.1
 
   inquirerer@4.9.1:
     dependencies:

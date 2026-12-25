@@ -1,6 +1,25 @@
 import { search, TableName, TABLE_SEARCH } from './search';
-import { AgentKit, OllamaAdapter, AnthropicAdapter } from 'agentic-kit';
+import {
+  complete,
+  createUserMessage,
+  getMessageText,
+  getModel,
+  ModelDescriptor,
+  OllamaAdapter,
+} from '@agentic-kit/chat';
 import { config } from './config';
+
+async function prompt(model: ModelDescriptor, text: string, systemPrompt?: string): Promise<string> {
+  const message = await complete(
+    model,
+    { systemPrompt, messages: [createUserMessage(text)] },
+    { apiKey: process.env.ANTHROPIC_API_KEY },
+  );
+  if (message.stopReason === 'error' || message.stopReason === 'aborted') {
+    throw new Error(message.errorMessage);
+  }
+  return getMessageText(message);
+}
 
 async function main() {
   const args = process.argv.slice(2);
@@ -18,31 +37,18 @@ async function main() {
 
   console.log(`\n❓ Question: "${question}"\n`);
 
-  // Initialize AgentKit
-  const kit = new AgentKit();
-  kit.addProvider(new OllamaAdapter(config.ollamaUrl));
-  
-  if (process.env.ANTHROPIC_API_KEY) {
-    kit.addProvider(new AnthropicAdapter({ apiKey: process.env.ANTHROPIC_API_KEY }));
+  if (isClaudeMode && !process.env.ANTHROPIC_API_KEY) {
+    console.log('\n⚠️  --claude requires ANTHROPIC_API_KEY environment variable.');
+    process.exit(1);
   }
 
-  // Determine provider based on flag
-  let providerName = 'ollama';
-  let chatModel = config.chatModel;
-  let routerModel = config.chatModel;
-  
-  if (isClaudeMode) {
-    if (!process.env.ANTHROPIC_API_KEY) {
-      console.log('\n⚠️  --claude requires ANTHROPIC_API_KEY environment variable.');
-      process.exit(1);
-    }
-    kit.setProvider('anthropic');
-    providerName = 'anthropic';
-    chatModel = 'claude-3-5-sonnet-latest';
-    routerModel = 'claude-3-5-haiku-latest'; // Fast model for routing
-  } else {
-    kit.setProvider('ollama');
-  }
+  const ollama = new OllamaAdapter(config.ollamaUrl);
+  const chatModel = isClaudeMode
+    ? getModel('anthropic', 'claude-sonnet-4-5')!
+    : ollama.createModel(config.chatModel);
+  const routerModel = isClaudeMode
+    ? getModel('anthropic', 'claude-haiku-4-5')!
+    : chatModel;
   
   const availableTables = Object.keys(TABLE_SEARCH) as TableName[];
   // We always want to search these core entities as a safety net
@@ -53,7 +59,7 @@ async function main() {
   // Pass 1: Query Router (Select Tables)
   // =========================================================================
   if (!isSinglePassMode) {
-    console.log(`🧭 Routing query (Pass 1 - ${providerName}/${routerModel})...`);
+    console.log(`🧭 Routing query (Pass 1 - ${routerModel.provider}/${routerModel.id})...`);
     
     const routerPrompt = `You are a query router for a CRM database.
 Available tables: ${availableTables.join(', ')}
@@ -66,13 +72,10 @@ Question: ${question}
 JSON array only:`;
 
     try {
-      const routerResponse = (await kit.generate({
-        model: routerModel,
-        prompt: routerPrompt,
-      })) as string;
+      const routerResponse = await prompt(routerModel, routerPrompt);
       
       // Extract JSON array from response
-      const match = routerResponse?.match(/\[.*\]/s);
+      const match = routerResponse.match(/\[.*\]/s);
       if (match) {
         const parsed = JSON.parse(match[0]);
         const routerPicks = parsed.filter((t: string) => availableTables.includes(t as TableName)) as TableName[];
@@ -81,10 +84,6 @@ JSON array only:`;
       }
     } catch (err) {
       console.log('⚠️ Router failed, falling back to all tables.', err);
-    }
-
-    if (!selectedTables || selectedTables.length === 0) {
-      selectedTables = availableTables;
     }
 
     console.log(`   Selected tables: ${selectedTables.join(', ')}\n`);
@@ -143,16 +142,10 @@ JSON array only:`;
   const systemPrompt = `You are a helpful CRM assistant. Answer questions based on the provided context from the CRM database. Be concise and specific. If the answer isn't in the context, say so.`;
   const userPrompt = `Context from CRM database:\n\n${contextText}\n\nQuestion: ${question}\n\nAnswer based on the context above:`;
 
-  console.log(`💬 Generating answer (${providerName}/${chatModel})...\n`);
+  console.log(`💬 Generating answer (${chatModel.provider}/${chatModel.id})...\n`);
   
   try {
-    const answer = await kit.generate({
-      model: chatModel,
-      system: systemPrompt,
-      messages: [
-        { role: 'user', content: userPrompt }
-      ]
-    });
+    const answer = await prompt(chatModel, userPrompt, systemPrompt);
 
     console.log('─'.repeat(60));
     console.log('\n📝 Answer:\n');

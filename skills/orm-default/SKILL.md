@@ -88,7 +88,7 @@ await db.contact.delete({ where: { id: contactId } }).execute();
 ## Vector + hybrid search
 
 Every embedding-backed table exposes `where.vectorEmbedding` and
-`where.fullTextSearch`. Combine them with `or` for a hybrid query:
+`where.unifiedSearch`. Combine them with `or` for a hybrid query:
 
 ```typescript
 const hits = await db.memory
@@ -102,7 +102,7 @@ const hits = await db.memory
             distance: 2.0,
           },
         },
-        { fullTextSearch: 'postgres distributed systems' },
+        { unifiedSearch: 'postgres distributed systems' },
       ],
     },
     first: 10,
